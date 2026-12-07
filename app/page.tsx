@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Seen, StretchName, WorkPass } from "./effects";
+import { esports, hasEsports } from "./esports";
+import { EsportsSection } from "./esports-section";
 
 const EMAIL = "shubhamsurve571@gmail.com";
 const GITHUB = "https://github.com/Shubhsurve34";
@@ -33,9 +35,9 @@ const projects: Project[] = [
   },
   {
     name: "Tactora",
-    kind: "Football tactics board",
+    kind: "Tactics board for 12 sports",
     summary:
-      "Build a move step by step and play it back as an animation. It reads the game live as you drag players: who controls the space, the offside line, team shape and the gaps between lines in metres, cover shadows and open passing lanes. Moves share as a link and export as a 30 fps video.",
+      "Draw a play step by step and watch it run. Football, cricket, basketball, kabaddi, hockey, rugby and six more, each with its own surface, tools and rule checks like the offside line, rotation overlap or a kabaddi raid. Ready-made moves for every sport, share as a link, export a 9:16 reel.",
     stack: ["Next.js", "TypeScript", "SVG", "WebCodecs"],
     role: "Solo build",
     status: "Live",
@@ -85,6 +87,13 @@ function Wordmark() {
     </span>
   );
 }
+
+const mainGame = esports.games[0];
+const nowPlaying = mainGame
+  ? mainGame.rank
+    ? `${mainGame.name}, ${mainGame.rank}`
+    : mainGame.name
+  : null;
 
 export default function Home() {
   const [copied, setCopied] = useState(false);
@@ -159,6 +168,7 @@ export default function Home() {
           <nav aria-label="Main" className="top-nav">
             <a href="#work">Work</a>
             <a href="#experience">Experience</a>
+            {hasEsports ? <a href="#esports">Esports</a> : null}
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
             <a href={RESUME} download className="top-resume">
@@ -176,8 +186,9 @@ export default function Home() {
             <StretchName lines={["Shubham", "Surve"]} />
             <p className="hero-line">
               I study computer engineering in Mumbai and build web apps people can actually use.
-              Right now that&apos;s <a href="#work">Dropzuu</a>, a way to send things that
-              don&apos;t stick around.
+              Lately that&apos;s <a href="#work">Dropzuu</a>, a way to send things that
+              don&apos;t stick around, and <a href="#work">Tactora</a>, a tactics board for
+              12 sports.{hasEsports ? " Off the clock, I compete in esports." : null}
             </p>
             <div className="hero-actions">
               <a className="btn btn-ink" href="#work">
@@ -270,12 +281,42 @@ export default function Home() {
           />
         </section>
 
+        {/* What I'm on right now, pinned to the board */}
+        <section className="desk wrap" aria-label="Right now">
+          <ul className="desk-slips">
+            <li className="slip slip-build">
+              <span className="slip-label">Building</span>
+              <a href="#work" className="slip-text">
+                Tactora, now coaching 12 sports
+              </a>
+            </li>
+            <li className="slip slip-study">
+              <span className="slip-label">Studying</span>
+              <span className="slip-text">Final year of my diploma, 87.66% last semester</span>
+            </li>
+            {nowPlaying ? (
+              <li className="slip slip-play">
+                <span className="slip-label">Playing</span>
+                <a href="#esports" className="slip-text">
+                  {nowPlaying}
+                </a>
+              </li>
+            ) : null}
+            <li className="slip slip-want">
+              <span className="slip-label">Looking for</span>
+              <a href="#contact" className="slip-text">
+                An internship on a real software team
+              </a>
+            </li>
+          </ul>
+        </section>
+
         {/* Work */}
         <section id="work" className="section wrap" aria-labelledby="work-title">
           <div className="section-head">
             <h2 id="work-title">Things I&apos;ve built</h2>
             <p>
-              Three live, including our team capstone, and one on the bench. Every new one gets the
+              Three apps live, including our team capstone, plus this site. Every new one gets the
               same look, so you can tell they come from the same place.
             </p>
           </div>
@@ -332,6 +373,8 @@ export default function Home() {
             </div>
           </Seen>
         </section>
+
+        {hasEsports ? <EsportsSection /> : null}
 
         {/* About + skills */}
         <section id="about" className="section wrap about" aria-labelledby="about-title">
@@ -442,6 +485,10 @@ export default function Home() {
           Also from ShubhTechIN:{" "}
           <a href="https://dropzuu.vercel.app" target="_blank" rel="noopener noreferrer">
             Dropzuu
+          </a>{" "}
+          and{" "}
+          <a href="https://tactora-gray.vercel.app" target="_blank" rel="noopener noreferrer">
+            Tactora
           </a>
         </p>
         <p>© {year} Shubham Surve</p>
