@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter, SiteHeader } from "../../chrome";
-import { caseStudies, getProject } from "../../data";
+import { SITE_URL, caseStudies, getProject } from "../../data";
 
 export function generateStaticParams() {
   return caseStudies.map((p) => ({ slug: p.slug }));
@@ -23,7 +23,12 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: `/work/${project.slug}` },
-    openGraph: { type: "article", title, description, url: `/work/${project.slug}` },
+    openGraph: {
+      type: "article",
+      title,
+      description,
+      url: `/work/${project.slug}`,
+    },
     twitter: { card: "summary_large_image", title, description },
   };
 }
@@ -42,12 +47,41 @@ export default async function CaseStudyPage({
   const next = caseStudies[(index + 1) % caseStudies.length];
   const [lead, ...rest] = cs.gallery;
 
+  // Says who wrote this and what it is about, so search engines can credit the author.
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: `${project.name}: how I built it`,
+    description: cs.pitch,
+    url: `${SITE_URL}/work/${project.slug}`,
+    image: `${SITE_URL}/work/${project.slug}/opengraph-image`,
+    author: {
+      "@id": `${SITE_URL}/#person`,
+      "@type": "Person",
+      name: "Shubham Surve",
+      url: SITE_URL,
+    },
+    publisher: { "@id": `${SITE_URL}/#org` },
+    about: {
+      "@type": "WebApplication",
+      name: project.name,
+      ...(project.link ? { url: project.link.href } : {}),
+    },
+    inLanguage: "en-IN",
+  };
+
   return (
     <>
       <a className="skip" href="#main">
         Skip to content
       </a>
       <SiteHeader />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
 
       <main id="main" className={`case accent-${project.accent}`}>
         <section className="case-hero wrap">
@@ -57,6 +91,14 @@ export default async function CaseStudyPage({
           <p className="case-kind">{project.kind}</p>
           <h1 className="case-name">{project.name}</h1>
           <p className="case-pitch">{cs.pitch}</p>
+          <p className="case-byline">
+            Written by{" "}
+            <Link href="/#about" rel="author">
+              Shubham Surve
+            </Link>
+            {" · "}
+            {project.role}
+          </p>
           <div className="case-actions">
             {project.link ? (
               <a
@@ -68,7 +110,9 @@ export default async function CaseStudyPage({
                 {project.link.label}
               </a>
             ) : null}
-            <span className="stamp stamp-live case-stamp">{project.status}</span>
+            <span className="stamp stamp-live case-stamp">
+              {project.status}
+            </span>
           </div>
         </section>
 
@@ -129,7 +173,9 @@ export default async function CaseStudyPage({
               <ol className="case-hard">
                 {cs.hard.map((h, i) => (
                   <li key={h.title} className="case-hard-card">
-                    <span className="case-hard-no">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="case-hard-no">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                     <h3>{h.title}</h3>
                     <p>{h.body}</p>
                   </li>
