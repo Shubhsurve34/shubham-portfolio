@@ -2776,3 +2776,15 @@ tr:hover .hole.is-punched {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Author line on case studies: says who built it (a trust signal for readers and search engines). */
+.case-byline {
+  margin-top: 12px;
+  font-size: 15px;
+  opacity: 0.75;
+}
+.case-byline a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
