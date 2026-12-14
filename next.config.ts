@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  // case study share images read their screenshot from assets/og at request time
+  outputFileTracingIncludes: {
+    "/work/[slug]/opengraph-image": ["./assets/og/**"],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

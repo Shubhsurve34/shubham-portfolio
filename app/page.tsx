@@ -1,77 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { SiteFooter, SiteHeader, Wordmark } from "./chrome";
+import {
+  EMAIL,
+  GITHUB,
+  LINKEDIN,
+  RESUME,
+  internship,
+  projects,
+  punchCard,
+  punchColumns,
+  shippingLog,
+} from "./data";
 import { Seen, StretchName, WorkPass } from "./effects";
 import { esports, hasEsports } from "./esports";
 import { EsportsSection } from "./esports-section";
-
-const EMAIL = "shubhamsurve571@gmail.com";
-const GITHUB = "https://github.com/Shubhsurve34";
-const LINKEDIN = "https://www.linkedin.com/in/shubhamsurve11";
-const RESUME = "/Shubham-Surve-Resume.pdf";
-
-type Project = {
-  name: string;
-  kind: string;
-  summary: string;
-  stack: string[];
-  role: string;
-  status: "Live" | "In progress" | "Next up";
-  accent: "carbon" | "lime" | "ink";
-  link?: { href: string; label: string };
-};
-
-const projects: Project[] = [
-  {
-    name: "Dropzuu",
-    kind: "File and text sharing",
-    summary:
-      "Send text, links and files through links that expire, lock with a password or open only once. It has accounts, drop inboxes that collect files from anyone, end-to-end encryption in the browser and Premium plans billed through Razorpay.",
-    stack: ["Next.js", "TypeScript", "Firebase", "Upstash", "Razorpay"],
-    role: "Solo build",
-    status: "Live",
-    accent: "carbon",
-    link: { href: "https://dropzuu.vercel.app", label: "Open Dropzuu" },
-  },
-  {
-    name: "Tactora",
-    kind: "Tactics board for 12 sports",
-    summary:
-      "Draw a play step by step and watch it run. Football, cricket, basketball, kabaddi, hockey, rugby and six more, each with its own surface, tools and rule checks like the offside line, rotation overlap or a kabaddi raid. Ready-made moves for every sport, share as a link, export a 9:16 reel.",
-    stack: ["Next.js", "TypeScript", "SVG", "WebCodecs"],
-    role: "Solo build",
-    status: "Live",
-    accent: "ink",
-    link: { href: "https://tactora-gray.vercel.app", label: "Open Tactora" },
-  },
-  {
-    name: "CrowdGrid",
-    kind: "Pilgrim services for the Simhastha Kumbh",
-    summary:
-      "Verified stays, free meals, shuttles to the ghats and 24/7 SOS for pilgrims at the Simhastha Kumbh 2026–28 in Nashik and Trimbakeshwar. Everything a family books sits under one QR pass that works offline. Our final-year capstone, where I worked across the frontend and backend.",
-    stack: [],
-    role: "Full-stack, team capstone",
-    status: "Live",
-    accent: "ink",
-    link: { href: "https://crowdgridevents.vercel.app", label: "Open CrowdGrid" },
-  },
-  {
-    name: "ShubhTechIN",
-    kind: "This site",
-    summary:
-      "My portfolio and the home of everything I make. It sets the look Dropzuu and my later projects share.",
-    stack: ["Next.js", "TypeScript", "CSS"],
-    role: "Solo build",
-    status: "Live",
-    accent: "lime",
-  },
-];
-
-const skills = [
-  { title: "Languages", items: ["C", "C++", "Java", "Python"] },
-  { title: "Web", items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"] },
-  { title: "Data and tools", items: ["SQL", "Firebase", "Git", "GitHub", "VS Code"] },
-];
 
 const semesters = [
   { label: "Semester 1", score: 79.75 },
@@ -79,14 +25,6 @@ const semesters = [
   { label: "Semester 3", score: 86.25 },
   { label: "Semester 4", score: 87.66 },
 ];
-
-function Wordmark() {
-  return (
-    <span className="wordmark" aria-label="ShubhTechIN">
-      ShubhTech<span className="wordmark-in">IN</span>
-    </span>
-  );
-}
 
 const mainGame = esports.games[0];
 const nowPlaying = mainGame
@@ -97,12 +35,7 @@ const nowPlaying = mainGame
 
 export default function Home() {
   const [copied, setCopied] = useState(false);
-  const [year, setYear] = useState("2026");
-
-  useEffect(() => {
-    const id = window.setTimeout(() => setYear(String(new Date().getFullYear())), 0);
-    return () => window.clearTimeout(id);
-  }, []);
+  const year = "2026";
 
   const [copyFailed, setCopyFailed] = useState(false);
 
@@ -160,23 +93,7 @@ export default function Home() {
         Skip to content
       </a>
 
-      <header className="top">
-        <div className="top-inner">
-          <a href="#main" className="top-brand">
-            <Wordmark />
-          </a>
-          <nav aria-label="Main" className="top-nav">
-            <a href="#work">Work</a>
-            <a href="#experience">Experience</a>
-            {hasEsports ? <a href="#esports">Esports</a> : null}
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
-            <a href={RESUME} download className="top-resume">
-              Resume
-            </a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader home />
 
       <main id="main">
         {/* Hero: who, plus the work pass */}
@@ -323,7 +240,11 @@ export default function Home() {
 
           <ol className="tickets">
             {projects.map((project) => (
-              <Seen as="li" key={project.name} className={`ticket accent-${project.accent}`}>
+              <Seen
+                as="li"
+                key={project.name}
+                className={`ticket accent-${project.accent}${project.shot ? " has-shot" : ""}`}
+              >
                 <div className="ticket-main">
                   <p className="ticket-kind">{project.kind}</p>
                   <h3 className="ticket-name">{project.name}</h3>
@@ -335,17 +256,45 @@ export default function Home() {
                       ))}
                     </ul>
                   ) : null}
-                  {project.link ? (
-                    <a
-                      className="ticket-link"
-                      href={project.link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {project.link.label}
-                    </a>
+                  {project.link || project.caseStudy ? (
+                    <div className="ticket-actions">
+                      {project.caseStudy ? (
+                        <Link className="ticket-link" href={`/work/${project.slug}`}>
+                          How I built it
+                        </Link>
+                      ) : null}
+                      {project.link ? (
+                        <a
+                          className="ticket-link ticket-link-line"
+                          href={project.link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {project.link.label}
+                        </a>
+                      ) : null}
+                    </div>
                   ) : null}
                 </div>
+                {project.shot ? (
+                  <Link
+                    href={project.caseStudy ? `/work/${project.slug}` : project.link?.href ?? "#work"}
+                    className="ticket-shot"
+                    tabIndex={-1}
+                    aria-hidden="true"
+                  >
+                    <span className="shot-frame">
+                      <span className="shot-bar" />
+                      <Image
+                        src={project.shot.src}
+                        alt=""
+                        width={1600}
+                        height={1000}
+                        sizes="(max-width: 900px) 100vw, 420px"
+                      />
+                    </span>
+                  </Link>
+                ) : null}
                 <div className="ticket-stub">
                   <span className={`stamp stamp-${project.status === "Live" ? "live" : "wait"}`}>
                     {project.status}
@@ -353,6 +302,36 @@ export default function Home() {
                   <span className="ticket-role">{project.role}</span>
                 </div>
               </Seen>
+            ))}
+          </ol>
+        </section>
+
+        {/* Shipping log */}
+        <section id="log" className="section wrap" aria-labelledby="log-title">
+          <div className="section-head">
+            <h2 id="log-title">Shipping log</h2>
+            <p>
+              What went out and when. I&apos;d rather ship a small thing this week than a big
+              thing someday.
+            </p>
+          </div>
+
+          <ol className="log">
+            {shippingLog.map((entry, i) => (
+              <li key={`${entry.text}-${i}`} className="log-row">
+                <span className="log-date">{entry.date}</span>
+                <span className="log-dot" aria-hidden="true" />
+                <span className="log-body">
+                  <span className="log-project">{entry.project}</span>
+                  {entry.href ? (
+                    <Link href={entry.href} className="log-text">
+                      {entry.text}
+                    </Link>
+                  ) : (
+                    <span className="log-text">{entry.text}</span>
+                  )}
+                </span>
+              </li>
             ))}
           </ol>
         </section>
@@ -366,11 +345,19 @@ export default function Home() {
           <Seen as="div" className="edu-card exp-card">
             <div className="exp-head">
               <div>
-                <h3>Digital Marketing Intern</h3>
-                <p className="edu-where">Cyhex Infotech Pvt. Ltd.</p>
+                <h3>{internship.role}</h3>
+                <p className="edu-where">{internship.company}</p>
+                {internship.dates ? <p className="exp-dates">{internship.dates}</p> : null}
               </div>
               <span className="stamp stamp-live">Internship</span>
             </div>
+            {internship.points.length > 0 ? (
+              <ul className="exp-points">
+                {internship.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            ) : null}
           </Seen>
         </section>
 
@@ -402,18 +389,76 @@ export default function Home() {
             </div>
 
             <div className="skills">
-              {skills.map((group) => (
-                <div key={group.title} className="skill-group">
-                  <h3>{group.title}</h3>
-                  <p>{group.items.join(", ")}</p>
-                </div>
-              ))}
               <div className="skill-group">
                 <h3>How I work</h3>
                 <p>Communication, teamwork, leadership, problem-solving and managing my time.</p>
               </div>
+              <div className="skill-group">
+                <h3>What I reach for</h3>
+                <p>
+                  Next.js and TypeScript for the web, and plain CSS so each project gets a look of
+                  its own.
+                </p>
+              </div>
             </div>
           </div>
+        </section>
+
+        {/* Skills punch card */}
+        <section id="skills" className="section wrap" aria-labelledby="skills-title">
+          <div className="section-head">
+            <h2 id="skills-title">Where I&apos;ve used what</h2>
+            <p>
+              A skill only counts once it&apos;s been used for something. Each hole is a project
+              where I actually used it.
+            </p>
+          </div>
+
+          <Seen as="div" className="punch">
+            <span className="punch-corner" aria-hidden="true" />
+            <table className="punch-table">
+              <caption className="sr-only">Skills and the projects they were used in</caption>
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <span className="sr-only">Skill</span>
+                  </th>
+                  {punchColumns.map((col) => (
+                    <th key={col} scope="col">
+                      <span>{col}</span>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              {punchCard.map((group) => (
+                <tbody key={group.group}>
+                  <tr className="punch-group">
+                    <th scope="rowgroup" colSpan={punchColumns.length + 1}>
+                      {group.group}
+                    </th>
+                  </tr>
+                  {group.rows.map((row, r) => (
+                    <tr key={row.skill}>
+                      <th scope="row">{row.skill}</th>
+                      {punchColumns.map((col, c) => {
+                        const used = row.used.includes(col);
+                        return (
+                          <td key={col}>
+                            <span
+                              className={`hole${used ? " is-punched" : ""}`}
+                              style={{ ["--d" as string]: `${(r * 5 + c) * 18}ms` }}
+                            >
+                              <span className="sr-only">{used ? "Used" : "Not used"}</span>
+                            </span>
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+            </table>
+          </Seen>
         </section>
 
         {/* Education */}
@@ -479,20 +524,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="foot wrap">
-        <Wordmark />
-        <p>
-          Also from ShubhTechIN:{" "}
-          <a href="https://dropzuu.vercel.app" target="_blank" rel="noopener noreferrer">
-            Dropzuu
-          </a>{" "}
-          and{" "}
-          <a href="https://tactora-gray.vercel.app" target="_blank" rel="noopener noreferrer">
-            Tactora
-          </a>
-        </p>
-        <p>© {year} Shubham Surve</p>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
