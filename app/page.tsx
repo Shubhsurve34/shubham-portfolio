@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { SiteFooter, SiteHeader, Wordmark } from "./chrome";
+import { CommandHint } from "./command-menu";
 import {
   EMAIL,
   GITHUB,
@@ -111,6 +112,7 @@ export default function Home() {
               <a className="btn btn-ink" href="#work">
                 See my work
               </a>
+              <CommandHint className="hero-k" />
             </div>
           </div>
 

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { CommandHint } from "./command-menu";
 import { hasEsports } from "./esports";
 import { RESUME } from "./data";
 
@@ -123,6 +124,7 @@ export function SiteFooter() {
           Tactora
         </a>
       </p>
+      <CommandHint />
       <p>© {year} Shubham Surve</p>
     </footer>
   );

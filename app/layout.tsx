@@ -1,8 +1,37 @@
 import type { Metadata, Viewport } from "next";
 import { Anybody, Hanken_Grotesk } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { CommandMenu } from "./command-menu";
+import { GITHUB, LINKEDIN, SITE_URL, projects } from "./data";
 import "./globals.css";
 
-const siteUrl = "https://shubham-portfolio-mu-puce.vercel.app";
+const siteUrl = SITE_URL;
+
+// Tells search engines who this site is about (shown in Google's knowledge panel and results).
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Shubham Surve",
+  alternateName: "Shubham Anant Surve",
+  url: SITE_URL,
+  jobTitle: "Computer engineering student and web developer",
+  brand: { "@type": "Brand", name: "ShubhTechIN" },
+  address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressCountry: "IN" },
+  alumniOf: {
+    "@type": "EducationalOrganization",
+    name: "St. Xavier's Technical Institute, Mumbai",
+  },
+  sameAs: [GITHUB, LINKEDIN],
+  knowsAbout: ["Next.js", "TypeScript", "React", "Firebase", "Web development"],
+  owns: projects
+    .filter((p) => p.link)
+    .map((p) => ({
+      "@type": "WebApplication",
+      name: p.name,
+      url: p.link!.href,
+      description: p.kind,
+    })),
+};
 
 // ShubhTechIN house type, shared with Dropzuu and every later product:
 // Anybody (variable width) for display, Hanken Grotesk for reading.
@@ -80,7 +109,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Set the theme before first paint so dark mode doesn't flash. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+        />
+        {children}
+        <CommandMenu />
+        <Analytics />
+      </body>
     </html>
   );
 }
